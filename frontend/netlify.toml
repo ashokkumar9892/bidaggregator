@@ -1,17 +1,16 @@
-# Netlify hosting for the BidAggregator website (Next.js). The ASP.NET Core API runs on Azure App Service
-# (bidaggregator-api, plan tradealgo-plan). Netlify proxies /api to it so the browser only talks to one origin:
+# Netlify hosting for the BidAggregator website (Next.js). The API runs inside the IE Happy News API on Azure App Service
+# (iehappynews-api), under /api/bid. Netlify proxies /api to it so the browser only talks to one origin:
 # sign-in cookies are SameSite=Strict and would not work across sites.
-# If the API app gets another name, change the address here.
 
 [build]
   command = "npm ci && npm run build"
 
 [build.environment]
   NODE_VERSION = "22"
-  API_INTERNAL_URL = "https://bidaggregator-api.azurewebsites.net"
+  API_INTERNAL_URL = "https://iehappynews-api.azurewebsites.net"
 
 [[redirects]]
   from   = "/api/*"
-  to     = "https://bidaggregator-api.azurewebsites.net/api/:splat"
+  to     = "https://iehappynews-api.azurewebsites.net/api/bid/:splat"
   status = 200
   force  = true

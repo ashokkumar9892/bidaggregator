@@ -7,16 +7,16 @@ Asks every COBID-certified firm in a project's trades whether it is bidding, and
 | `frontend/` | Next.js website, hosted on Netlify. It only calls the API; every access rule is enforced there |
 
 **The API, its tests and the database scripts moved to the IEHappyNews repo** (`backend/src/BidAggregator.Api`,
-`backend/tests/BidAggregator.Tests`, `database/bidaggregator/`). It runs as its own Azure app, `bidaggregator-api`, on the same
-plan as `iehappynews-api`. How to deploy it: `BIDAGGREGATOR_DEPLOYMENT.md` in that repo. `frontend/netlify.toml` forwards
-`/api/*` to it.
+`backend/tests/BidAggregator.Tests`, `database/bidaggregator/`). It runs inside the IE Happy News API app,
+`iehappynews-api`, under `/api/bid`. How to deploy it: `BIDAGGREGATOR_DEPLOYMENT.md` in that repo. `frontend/netlify.toml`
+forwards `/api/*` to `https://iehappynews-api.azurewebsites.net/api/bid/*`.
 
 ## Run it on your machine
 
 You need .NET 10, Node 22 or later, and SQL Server on `localhost` with an `IEHappyNews_Dev` database.
 
 ```sh
-cd ../IEHappyNews/backend/src/BidAggregator.Api && dotnet run     # http://localhost:5090
+cd ../IEHappyNews/backend/src/IEHappyNews.Api && dotnet run       # http://localhost:5080
 cd frontend && npm ci && npm run dev                              # http://localhost:3000
 ```
 

@@ -1,11 +1,11 @@
 import type { NextConfig } from 'next';
 
-const api = process.env.API_INTERNAL_URL ?? 'http://localhost:5090';
+const api = process.env.API_INTERNAL_URL ?? 'http://localhost:5080';
 
 const config: NextConfig = {
   poweredByHeader: false,
   // The API is served from the website's own address, so sign-in cookies stay first-party and the API can stay private.
-  rewrites: async () => [{ source: '/api/:path*', destination: `${api}/api/:path*` }],
+  rewrites: async () => [{ source: '/api/:path*', destination: `${api}/api/bid/:path*` }],
   headers: async () => [{
     source: '/:path*',
     headers: [
