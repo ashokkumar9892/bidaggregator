@@ -1,10 +1,20 @@
+# Web
 node_modules/
 .next/
-.data/
+next-env.d.ts
+*.tsbuildinfo
+# API
+bin/
+obj/
+App_Data/
+*.user
+.vs/
+# Secrets
 .env
 .env.*
 !.env.example
-next-env.d.ts
-*.tsbuildinfo
+appsettings.Production.json
+appsettings.*.local.json
+*.log
 # Real directory exports contain contact data: never commit them
 /imports/
