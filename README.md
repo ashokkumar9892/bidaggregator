@@ -4,17 +4,20 @@ Asks every COBID-certified firm in a project's trades whether it is bidding, and
 
 | Folder | What it is |
 | --- | --- |
-| `backend/` | ASP.NET Core 10 API, SQL Server, background worker, tests |
-| `frontend/` | Next.js website. It only calls the API; every access rule is enforced there |
-| `database/` | Scripts for production |
+| `frontend/` | Next.js website, hosted on Netlify. It only calls the API; every access rule is enforced there |
+
+**The API, its tests and the database scripts moved to the IEHappyNews repo** (`backend/src/BidAggregator.Api`,
+`backend/tests/BidAggregator.Tests`, `database/bidaggregator/`). It runs as its own Azure app, `bidaggregator-api`, on the same
+plan as `iehappynews-api`. How to deploy it: `BIDAGGREGATOR_DEPLOYMENT.md` in that repo. `frontend/netlify.toml` forwards
+`/api/*` to it.
 
 ## Run it on your machine
 
 You need .NET 10, Node 22 or later, and SQL Server on `localhost` with an `IEHappyNews_Dev` database.
 
 ```sh
-cd backend/src/BidAggregator.Api && dotnet run     # http://localhost:5090
-cd frontend && npm ci && npm run dev               # http://localhost:3000
+cd ../IEHappyNews/backend/src/BidAggregator.Api && dotnet run     # http://localhost:5090
+cd frontend && npm ci && npm run dev                              # http://localhost:3000
 ```
 
 The first start creates the `bidagg` tables and adds made-up firms and one project.
@@ -24,13 +27,7 @@ The first start creates the `bidagg` tables and adds made-up firms and one proje
 | Administrator | `admin@bidaggregator.example` | `Demo-Password-1` |
 | Plan room | `staff@riverbend.example` | `Demo-Password-1` |
 
-No real email is sent in development. Messages are saved as `.eml` files in `backend/src/BidAggregator.Api/App_Data/outbox`; open one to get a firm's answer links.
-
-Tests (they drop and recreate a separate `BidAggregator_Tests` database):
-
-```sh
-cd backend && dotnet test tests/BidAggregator.Tests
-```
+These accounts exist only on a developer's computer. Online, create the first administrator as the deployment guide says.
 
 ## How it uses the IE Happy News database
 
@@ -45,18 +42,7 @@ dotnet ef migrations script --idempotent -o ../../../database/bidagg_schema.sql
 
 ## Put it online
 
-1. Back up `iehappynews`, then run `database/bidagg_schema.sql` on it (safe to run again), then `database/create_app_login.sql`.
-2. Give the API the settings in `appsettings.Production.example.json`. It does not start without a database, public address, link secret, sender postal address and mail server. Keep `App:Secret` unchanged: changing it breaks links already emailed.
-3. Keep `DataProtection:KeysPath` on storage that survives a redeploy, or everyone is signed out each time.
-4. Build the website with `API_INTERNAL_URL` set to the API's address, and make the API reachable only through the website or a trusted proxy. Set `ForwardedHeaders:ForwardLimit` to the number of proxies in front of the API.
-5. Create the first administrator: `dotnet BidAggregator.Api.dll create-admin you@example.com`. The password is printed once.
-6. Under Firms, import the complete COBID directory. Under Plan rooms, set the prices.
-
-**Email.** Any SMTP provider sends notices. Delivery, open and bounce tracking and email replies need Postmark: point its webhooks, and its inbound webhook, at `https://user:WEBHOOK_PASSWORD@your-site/api/webhooks/postmark`, and set `App:InboundAddress`. Set up SPF, DKIM and DMARC for the sending domain.
-
-**AI.** `Anthropic:ApiKey` lets Claude sort written replies. Without it, every written reply waits in Replies to review. Dollar amounts are removed before text is stored or sent.
-
-**Licence.** PDFs use QuestPDF, which is free for companies with under $1M a year in revenue.
+See `BIDAGGREGATOR_DEPLOYMENT.md` in the IEHappyNews repo.
 
 ## Rules the code keeps
 
