@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.data/
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+# Real directory exports contain contact data: never commit them
+/imports/
