@@ -29,6 +29,23 @@ The first start creates the `bidagg` tables and adds made-up firms and one proje
 
 These accounts exist only on a developer's computer. Online, create the first administrator as the deployment guide says.
 
+## Home page contact form
+
+The home page's contact form emails each message to the owner through [Resend](https://resend.com). The address is kept
+on the server and never appears on the site. [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) blocks spam. Set these in Netlify
+(Site configuration > Environment variables), then redeploy:
+
+| Variable | What it is |
+| --- | --- |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key. Read when the site is built |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret key |
+| `RESEND_API_KEY` | Resend API key |
+| `CONTACT_TO_EMAIL` | Where messages go |
+| `CONTACT_FROM_EMAIL` | Sender, such as `BidAggregator <hello@your-domain>`, on a domain verified in Resend |
+
+Without the Turnstile secret or the Resend settings, the form refuses messages online. On a developer's computer
+(`npm run dev`) it uses Cloudflare's test keys and prints messages in the terminal instead of sending them.
+
 ## How it uses the IE Happy News database
 
 All tables, and the migration history, are in their own `bidagg` schema. The newspaper's `dbo` tables are never read or changed, and accounts are separate.
