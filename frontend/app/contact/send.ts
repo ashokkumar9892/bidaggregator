@@ -48,6 +48,8 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
 
   const body = [`Name: ${name}`, `Company: ${company || '(not given)'}`, `Email: ${email}`, `I'm with a: ${role}`, '', message].join('\n');
   const to = process.env.CONTACT_TO_EMAIL;
+  // Optional: people copied on every message, separated by commas.
+  const cc = (process.env.CONTACT_CC_EMAIL ?? '').split(',').map((a) => a.trim()).filter(Boolean);
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!to || !apiKey) {
@@ -65,6 +67,7 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL ?? 'BidAggregator <onboarding@resend.dev>',
       to: [to],
+      ...(cc.length ? { cc } : {}),
       reply_to: email,
       subject: `Website message from ${name}${company ? `, ${company}` : ''}`,
       text: body,

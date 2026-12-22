@@ -41,6 +41,7 @@ on the server and never appears on the site. [Cloudflare Turnstile](https://www.
 | `TURNSTILE_SECRET_KEY` | Turnstile secret key |
 | `RESEND_API_KEY` | Resend API key |
 | `CONTACT_TO_EMAIL` | Where messages go |
+| `CONTACT_CC_EMAIL` | Optional. People copied on every message, separated by commas |
 | `CONTACT_FROM_EMAIL` | Sender, such as `BidAggregator <hello@your-domain>`, on a domain verified in Resend |
 
 Without the Turnstile secret or the Resend settings, the form refuses messages online. On a developer's computer
